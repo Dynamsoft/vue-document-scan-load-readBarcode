@@ -22,6 +22,7 @@
 
 <script>
 import Dynamsoft from "dwt";
+import { markRaw } from "vue";
 
 export default {
   name: "web-twain",
@@ -59,7 +60,9 @@ export default {
   },
   methods: {
     DWTObject_OnReady() {
-      this.DWTObject = Dynamsoft.DWT.GetWebTwain("dwtcontrolContainer");
+      this.DWTObject = markRaw(
+        Dynamsoft.DWT.GetWebTwain("dwtcontrolContainer")
+      );
 
       // from v19.0
       this.DWTObject.Addon.PDF.SetReaderOptions({
@@ -74,6 +77,11 @@ export default {
 
     // Acquire Image
     acquireImage() {
+      if (!this.DWTObject) {
+        alert("The scanner is not ready yet. Please try again.");
+        return;
+      }
+
       this.DWTObject.SelectSourceAsync()
         .then(
           () => {return this.DWTObject.AcquireImageAsync({

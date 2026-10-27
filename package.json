@@ -3,38 +3,34 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "serve": "ncp node_modules/dwt/dist public/dwt-resources && vue-cli-service serve",
-    "build": "vue-cli-service build&& ncp node_modules/dwt/dist dist/dwt-resources",
-    "lint": "vue-cli-service lint"
+    "serve": "ncp node_modules/dwt/dist public/dwt-resources && vite",
+    "build": "vite build && ncp node_modules/dwt/dist dist/dwt-resources",
+    "lint": "eslint --ext .js,.vue src"
   },
   "dependencies": {
-    "core-js": "3.30.2",
-    "dwt": "19.4.4",
+    "dwt": "19.5.0",
     "ncp": "2.0.0",
-    "vue": "2.6.10"
+    "vue": "3.5.43"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "5.0.8",
-    "@vue/cli-plugin-eslint": "5.0.8",
-    "@vue/cli-service": "5.0.8",
-    "@babel/eslint-parser": "7.21.8",
-    "eslint": "8.14.0",
-    "eslint-plugin-vue": "9.14.1",
-    "vue-template-compiler": "2.6.10"
+    "@vitejs/plugin-vue": "6.0.10",
+    "autoprefixer": "10.6.1",
+    "eslint": "8.57.1",
+    "eslint-plugin-vue": "10.11.1",
+    "vite": "8.3.4",
+    "vue-eslint-parser": "10.4.1"
   },
   "eslintConfig": {
     "root": true,
     "env": {
+      "browser": true,
       "node": true
     },
     "extends": [
       "plugin:vue/essential",
       "eslint:recommended"
     ],
-    "rules": {},
-    "parserOptions": {
-      "parser": "@babel/eslint-parser"
-    }
+    "rules": {}
   },
   "postcss": {
     "plugins": {
